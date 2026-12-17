@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Message Simulator</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+.box {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+h1 { color: #38bdf8; }
+button {
+  padding: 12px 20px;
+  margin: 7px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.start { background: #22c55e; }
+.stop { background: #ef4444; color: white; }
+.reset { background: #64748b; color: white; }
+#count { font-size: 40px; color: #38bdf8; }
+.bar {
+  background: #334155;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#progress {
+  background: #22c55e;
+  height: 12px;
+  width: 0%;
+}
+#messages {
+  margin-top: 20px;
+  max-height: 180px;
+  overflow: auto;
+  text-align: left;
+}
+.note { color: #fbbf24; }
+p{
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h1>CODEX 2026</h1>
+<h3 class="note">THE ULTIMATE CODING CHALLENEGE & INNOVATION</h3>
+
+<div id="count">0 / 1000</div>
+<h3></h3>
+
+<div class="bar">
+<div id="progress"></div>
+</div>
+
+<p id="status">Ready to vote</p>
+
+<button class="start" onclick="start()">VOTE HERE</button>
+<button class="stop" onclick="goBack()">BACK</button>
+
+
+<div id="messages"></div>
+
+</div>
+
+<script>
+let count = 0;
+let timer;
+
+let texts = [
+"Unsual System Activity Detected",
+"system monitoring triggered",
+"System started to get hack",
+"transfering the data",
+"transfering chats",
+"system access going to be successful"
+];
+
+function start() {
+if (timer) return;
+
+document.getElementById("status").innerText =
+"Simulation running...";
+
+timer = setInterval(() => {
+count++;
+
+document.getElementById("count").innerText =
+count + " / 1000";
+
+document.getElementById("progress").style.width =
+(count / 1000 * 100) + "%";
+
+let msg = texts[Math.floor(Math.random() *
+texts.length)];
+
+document.getElementById("messages").innerHTML =
+"<p>📩 Simulated message " + count +
+": " + msg + "</p>" +
+document.getElementById("messages").innerHTML;
+
+if(count >= 1000) {
+stop();
+document.getElementById("status").innerText =
+"SYSTEM HACKED! 🎉";
+}
+}, 30);
+}
+
+function goBack() {
+   document.getElementById("status").innerText="CAN'T LIVE THE SITE"
+}
+
+function reset() {
+stop();
+count = 0;
+document.getElementById("count").innerText = "0 / 1000";
+document.getElementById("progress").style.width = "0%";
+document.getElementById("messages").innerHTML = "";
+document.getElementById("status").innerText = "Ready to start";
+}
+</script>
+
+</body>
+</html>
